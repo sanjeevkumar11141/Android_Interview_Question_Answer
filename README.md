@@ -2,6 +2,7 @@
 
 
 🧠 What is Lag?
+
 Lag = Frame drop
 Android tries to render 1 frame every 16ms (60 frames per second).
 If rendering takes longer, you see stutter or lag.
