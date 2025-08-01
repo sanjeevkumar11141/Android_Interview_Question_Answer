@@ -1,7 +1,7 @@
 # Android_Interview_Question_Answer
 
 
-🧠 What is Lag?
+ # 🧠 What is Lag?
 
 Lag = Frame drop
 Android tries to render 1 frame every 16ms (60 frames per second).
@@ -9,7 +9,7 @@ If rendering takes longer, you see stutter or lag.
 
 For example, if a frame takes 32ms, it skips one frame, and the UI appears sluggish.
 
-⚙️ How Android Renders UI (Diagram)
+# ⚙️ How Android Renders UI (Diagram)
 Here’s how Android draws each frame:
 
 
@@ -23,7 +23,7 @@ Frame displayed on screen
 
 If any of these steps take more than 16ms, the UI will lag.
 
-🔍 Common Reasons Why an App Lags
+# 🔍 Common Reasons Why an App Lags
 1. Blocking the Main (UI) Thread
 The main thread should only handle UI rendering. Lag happens if you do:
 
@@ -44,16 +44,13 @@ val result = URL("https://api.example.com").readText() // BLOCKS UI
 textView.text = result
 ✅ Good example (offloading to background thread):
 
-kotlin
-Copy
-Edit
 CoroutineScope(Dispatchers.IO).launch {
     val result = URL("https://api.example.com").readText()
     withContext(Dispatchers.Main) {
         textView.text = result
     }
 }
-2. Too Many Views in Layout
+# 2. Too Many Views in Layout
 Complex layouts (deep view hierarchies) slow down measure → layout → draw.
 
 📸 Example:
@@ -62,7 +59,7 @@ A layout with nested LinearLayouts and many TextViews is slower than one using C
 
 Use tools like Layout Inspector or Hierarchy Viewer to debug view rendering.
 
-3. Inefficient RecyclerView/ListView Handling
+# 3. Inefficient RecyclerView/ListView Handling
 Not using ViewHolder pattern
 
 Loading large images on main thread
@@ -71,7 +68,7 @@ Not using DiffUtil or ListAdapter
 
 ✅ Use libraries like Glide/Picasso to load images asynchronously.
 
-4. Memory Leaks and GC (Garbage Collection)
+# 4. Memory Leaks and GC (Garbage Collection)
 If your app keeps unused objects in memory:
 
 The app will pause during GC
@@ -80,18 +77,15 @@ Smoothness drops
 
 🔍 Use Android Profiler → Memory tab in Android Studio to detect leaks.
 
-5. Bitmaps and Image Decoding
+# 5. Bitmaps and Image Decoding
 Loading large bitmaps directly can freeze UI.
 
 ✅ Decode images with scaling:
 
-kotlin
-Copy
-Edit
 BitmapFactory.Options().apply {
     inSampleSize = 2 // Reduce image size by half
 }
-6. Overdrawing UI
+# 6. Overdrawing UI
 Overdraw = when pixels are drawn on top of others unnecessarily.
 
 🧪 Enable:
